@@ -255,6 +255,8 @@ kernel_args = [
   "platform-sleep=1",
   "ir3-debug=noaliastex",
   "gpu-prime=0",
+  "-v",
+  "vc-text=1",
 ]
 
 [payload.runtime]
