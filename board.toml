@@ -235,6 +235,7 @@ kernel_args = [
   "appsync=1",
   "ci-mps=0",
   "log=0",
+  "build-tag=liuqin-b91",
   "usb=1",
   "adsp=2",
   "battery=1",
@@ -254,9 +255,6 @@ kernel_args = [
   "platform-sleep=1",
   "ir3-debug=noaliastex",
   "gpu-prime=0",
-  "-v",
-  "vc-text=1",
-  "data-reset=1",
 ]
 
 [payload.runtime]
