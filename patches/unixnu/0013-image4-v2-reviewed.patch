@@ -1,0 +1,42 @@
+diff --git a/kits/XnuPrelink/fixtures/fileset-24A446-image4-v2-symbols.json b/kits/XnuPrelink/fixtures/fileset-24A446-image4-v2-symbols.json
+new file mode 100644
+--- /dev/null
++++ b/kits/XnuPrelink/fixtures/fileset-24A446-image4-v2-symbols.json
+@@ -0,0 +1,37 @@
++{
++  "inputs": {
++    "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
++    "entry": "com.apple.kernel"
++  },
++  "functions": [
++    {
++      "original": "0xfffffe000b2a1694",
++      "original_size": 120,
++      "original_sha256": "69c79bbdc700d2f455f9d929843b25f8c0833633985a4f2d6ec2bccea2a5125c",
++      "native_symbol": "_image4_v2_set_nonce_digest",
++      "evidence": "Original wrapper builds the 0x34 TXM command with x0..x2 (domain, digest, length) and returns 0xffff when the monitor call fails; compare macOS 27.3 image4_v2.c image4_v2_set_nonce_digest. Native body: patches/xnu-12377/zzz-image4-v2-no-monitor.patch."
++    },
++    {
++      "original": "0xfffffe000b2a170c",
++      "original_size": 108,
++      "original_sha256": "72abaa8d166a02ed91abdb764de5358615cc43a6144af1530a34805e4b37726b",
++      "native_symbol": "_image4_v2_roll_nonce",
++      "evidence": "Original wrapper builds the 0x35 TXM command with x0 (domain) and returns 0xffff when the monitor call fails; compare macOS 27.3 image4_v2.c image4_v2_roll_nonce. Native body: patches/xnu-12377/zzz-image4-v2-no-monitor.patch."
++    },
++    {
++      "original": "0xfffffe000b2a1778",
++      "original_size": 32,
++      "original_sha256": "13bd742d02bb1495cfee51cb979a14cc8344c577a22a3bc2ab1a70cf7242a03a",
++      "native_symbol": "_image4_v2_load_diavlo_root_ca",
++      "evidence": "Original wrapper returns 3 unless x0..x3 are non-NULL, then tail-branches into the 0x36 TXM command with four arguments (a, a_length, b, b_length); compare macOS 27.3 image4_v2.c image4_v2_load_diavlo_root_ca. Native body: patches/xnu-12377/zzz-image4-v2-no-monitor.patch."
++    },
++    {
++      "original": "0xfffffe000b2a1798",
++      "original_size": 24,
++      "original_sha256": "65e3aad993658c7e93ff1fd83b806f92ee085967b4d56758e274b0332cb05499",
++      "native_symbol": "_image4_v2_load_local_policy",
++      "evidence": "Original wrapper returns 3 unless x0 and x1 are non-NULL, then tail-branches into the 0x37 TXM command with two arguments (policy, length); compare macOS 27.3 image4_v2.c image4_v2_load_local_policy. Native body: patches/xnu-12377/zzz-image4-v2-no-monitor.patch."
++    }
++  ],
++  "data": []
++}
